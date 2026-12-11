@@ -1,3 +1,73 @@
+<p align="center"><img src="docs/images/banner.png" width="100%" alt="Momenty banner"/></p>
+
+<h1 align="center">Momenty</h1>
+
+<p align="center">
+  <b>반려동물과의 모든 순간을 기록하다</b><br/>
+  반려동물의 일상을 기록하고, 일정을 챙기고, 다른 보호자와 나누는 Android 앱
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Hilt-FF9B4E?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Retrofit-48B983?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Firebase-DD2C00?style=flat-square&logo=firebase&logoColor=white"/>
+</p>
+
+<p align="center">2026.01 – 2026.02 · UMC 프로젝트</p>
+
+---
+
+## 프로젝트 소개
+
+반려동물과 함께하는 하루는 금방 지나가고, 사진은 갤러리 속에 흩어지기 쉽습니다.
+
+**Momenty**는 반려동물과의 순간(Moment)을 모아 기록하는 앱입니다. 매일 하나씩 주어지는 **오늘의 질문**에 답하고, 사진과 기분을 담은 **모먼트**를 남기며, 산책 · 식사 · 병원 같은 **일정과 알림**을 한곳에서 관리합니다. 기록은 **커뮤니티**에서 다른 보호자와 나눌 수 있고, 궁금한 점은 **AI 챗봇**에게 물어볼 수 있습니다.
+
+## 주요 기능
+
+| 기능 | 설명 |
+| --- | --- |
+| 🐾 **오늘의 질문** | 매일 한 개씩 주어지는 반려동물 질문에 답하며 하루를 기록 |
+| 📸 **모먼트 기록** | 사진과 기분을 함께 남기는 기록, 월별 기록 캘린더와 기분 통계 |
+| 🖼 **앨범** | 기록한 사진을 앨범으로 모아 보기 |
+| 📅 **캘린더 · 알림** | 산책, 식사, 미용, 건강, 약, 간식 등 활동별 일정 등록과 푸시 알림 (FCM) |
+| 💬 **커뮤니티** | 게시글 작성 · 수정, 사진 첨부, 댓글로 다른 보호자와 소통 |
+| 🤖 **AI 챗봇** | 반려동물 관련 궁금증을 대화로 물어보는 챗봇 |
+| 🔐 **소셜 로그인** | 카카오 · 네이버 · Google 로그인, 반려동물 프로필 등록 |
+| ⚙️ **마이페이지** | 반려동물 관리, 공지사항, 고객센터(FAQ · 1:1 문의), 알림 설정 |
+
+## 실행 화면
+
+| 로그인 | 홈 · 오늘의 질문 | 모먼트 기록 | 기록 통계 |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/screen-login.png" width="190"/> | <img src="docs/images/screen-home.png" width="190"/> | <img src="docs/images/screen-record.png" width="190"/> | <img src="docs/images/screen-stats.png" width="190"/> |
+
+| 일정 관리 | 커뮤니티 | AI 챗봇 | 마이페이지 |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/screen-calendar.png" width="190"/> | <img src="docs/images/screen-community.png" width="190"/> | <img src="docs/images/screen-chatbot.png" width="190"/> | <img src="docs/images/screen-mypage.png" width="190"/> |
+
+## 기술 스택
+
+| 분류 | 사용 기술 |
+| --- | --- |
+| Language | Kotlin, Coroutines |
+| Architecture | MVVM, Repository 패턴, Hilt (DI) |
+| UI | XML, ViewBinding, Navigation Component (Safe Args), SplashScreen API |
+| Network | Retrofit2, OkHttp, Gson, Mock API Interceptor (Debug) |
+| Auth | Kakao SDK, Naver Login SDK, Google Sign-In, EncryptedSharedPreferences |
+| Push | Firebase Cloud Messaging |
+| Image | Glide, Presigned URL 기반 S3 업로드 |
+
+## 개발 포인트
+
+- **Mock API 기반 사전 개발** · 서버 응답이 확정되기 전 Debug 빌드에서 `MockApiInterceptor`로 가짜 응답을 내려 화면과 흐름을 먼저 검증했습니다.
+- **내비게이션 그래프 분리** · 기능별로 내비게이션 그래프를 나눠 화면 이동 구조를 관리했습니다.
+- **토큰 보안 저장** · `EncryptedSharedPreferences`와 인증 인터셉터로 로그인 토큰을 관리했습니다.
+
+---
+
 # Android 프로젝트 개발 가이드라인
 
 ## 브랜치 흐름
